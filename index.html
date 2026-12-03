@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Taxi Driver 3D</title>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f18"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+#root{position:fixed;inset:0}.tx-stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.tx-help{display:none}
+.tx-canvas { width: 100%; height: 100%; display: block; }
+.tx-mini { position: absolute; top: 8px; left: 8px; width: 96px; height: 96px; border-radius: 10px; }
+.tx-arrow { position: absolute; top: 118px; left: 50%; margin-left: -16px; width: 32px; text-align: center; font-size: 30px; text-shadow: 0 1px 3px #000; direction: ltr; pointer-events: none; }
+.tx-hud { position: absolute; top: 8px; left: 108px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; pointer-events: none; }
+.tx-pill { background: rgba(20,24,30,.78); border-radius: 999px; padding: 5px 11px; font-size: 14px; font-weight: 700; }
+.tx-money { color: #ffe36b; } .tx-state { background: rgba(37,179,90,.85); }
+.tx-speed { position: absolute; top: 104px; left: 10px; font-size: 22px; font-weight: 800; text-shadow: 0 1px 3px #000; direction: ltr; }
+.tx-speed small { font-size: 11px; }
+.tx-toast { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.8); padding: 8px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; text-align: center; max-width: 80%; pointer-events: none; }
+.tx-side { position: absolute; top: 100px; right: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.tx-sbtn { background: rgba(20,24,30,.85); color: #fff; border: 0; border-radius: 12px; padding: 8px 11px; font-size: 13px; font-weight: 700; }
+.tx-offer { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(86%, 340px); background: rgba(15,20,28,.94); border: 2px solid #25b35a; border-radius: 16px; padding: 14px; text-align: center; display: grid; gap: 8px; font-size: 15px; }
+.tx-row { display: flex; gap: 8px; } .tx-row .tx-btn { flex: 1; }
+.tx-btn { border: 0; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 800; color: #fff; background: #555; min-height: 44px; }
+.tx-btn.ok { background: #25b35a; } .tx-btn.no { background: #c0392b; } .tx-btn:disabled { opacity: .4; }
+.tx-pedal { position: absolute; bottom: 14px; border: 0; color: #fff; font-weight: 800; font-size: 18px; background: rgba(255,255,255,.22); border-radius: 18px; backdrop-filter: blur(2px); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.tx-pedal:active { background: rgba(255,255,255,.5); }
+.tx-l { left: 12px; width: 76px; height: 76px; font-size: 30px; } .tx-r { left: 100px; width: 76px; height: 76px; font-size: 30px; }
+.tx-gas { right: 12px; width: 92px; height: 92px; background: rgba(37,179,90,.5); } .tx-brk { right: 114px; width: 80px; height: 80px; background: rgba(224,70,60,.5); }
+.tx-shop { position: absolute; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; }
+.tx-shopbox { max-height: 94%; overflow-y: auto; width: min(90%, 380px); background: #1b212b; border-radius: 18px; padding: 16px; display: grid; gap: 10px; font-size: 15px; }
+.tx-up { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #262e3a; border-radius: 12px; padding: 8px 10px; }
+.tx-up small { color: #9aa5b5; }
+
+.tx-rpm { width: 90px; height: 5px; background: rgba(255,255,255,.25); border-radius: 3px; margin-top: 3px; direction: ltr; } .tx-rpm i { display: block; height: 100%; background: #25b35a; border-radius: 3px; }
+.tx-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+.tx-hud, .tx-speed, .tx-toast, .tx-offer, .tx-pedal, .tx-shop, .tx-title, .tx-reward, .tx-shopbtn, .tx-mini, .tx-arrow { z-index: 2; }
+
+.tx-side, .tx-banner, .tx-rainpill { z-index: 2; }
+.tx-xpbar { display: inline-block; width: 46px; height: 5px; margin-inline-start: 6px; background: rgba(255,255,255,.28); border-radius: 3px; vertical-align: middle; overflow: hidden; }
+.tx-xpbar i { display: block; height: 100%; background: #ffd23f; }
+.tx-xpbar.wide { display: block; width: 100%; margin: 6px 0 0; height: 7px; }
+.tx-lvl { background: rgba(60,40,120,.85); }
+.tx-banner { position: absolute; top: 196px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg,#7b3fe4,#e0488a); padding: 10px 16px; border-radius: 14px; font-size: 15px; font-weight: 800; text-align: center; max-width: 86%; box-shadow: 0 4px 18px rgba(0,0,0,.5); pointer-events: none; }
+.tx-rainpill { position: absolute; top: 56px; left: 108px; background: rgba(40,60,90,.85); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; pointer-events: none; }
+
+.tx-canvas{position:absolute;inset:0;width:100%;height:100%}
+.tx-start{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 40%,#2b3550,#0b0f18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.tx-start h1{font-size:44px;margin:0;color:#f5c518;text-shadow:0 3px 12px #000}.tx-start p{margin:0;max-width:420px;color:#c8d0dc}
+.tx-btn.big{font-size:24px;padding:14px 46px}
+.tx-stage::after{z-index:1}
+
+.tx-map{width:100%;height:auto;background:#12304f;border-radius:12px}.tx-city{cursor:pointer}.tx-shopbox small{color:#9aa6b8}
+#mapo{z-index:9}
+</style></head><body><div id="root"></div><script>(function(){var f=['g1.txt','g2.txt','g3.txt'];Promise.all(f.map(function(u){return fetch(u).then(function(r){return r.text()})})).then(function(t){var e=document.createElement('script');e.textContent=t.join('');document.body.appendChild(e);window.__bootDone&&window.__bootDone()})})();</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&self===top)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script></body></html>
