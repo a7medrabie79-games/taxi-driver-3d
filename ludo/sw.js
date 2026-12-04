@@ -1,4 +1,4 @@
-const CACHE = 'ludo-masr-v3';
+const CACHE = 'ludo-masr-v4';
 const ASSETS = ['./index.html', './manifest.json', './h1.txt', './h2.txt'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
