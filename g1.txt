@@ -2055,4 +2055,5 @@ vec3 ACESFilmicToneMapping( vec3 color ) {
 	);
 	color *= toneMappingExposure / 0.6;
 	color = ACESInputMat * color;
-	color 
+	color = RRTAndODTFit( color );
+	
